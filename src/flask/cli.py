@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ast
+import atexit
 import collections.abc as cabc
 import importlib.metadata
 import inspect
@@ -1038,6 +1039,28 @@ def shell_command() -> None:
             # rlcompleter uses __main__.__dict__ by default, which is
             # flask.__main__. Use the shell context instead.
             readline.set_completer(Completer(ctx).complete)
+
+            # Load the history file, if available
+            history_file = os.environ.get(
+                "FLASK_HISTORY", os.path.join(os.path.expanduser("~"), ".flask_history")
+            )
+            if history_file:
+                try:
+                    readline.read_history_file(history_file)
+                except OSError:
+                    # we make a best effort to load a history file, but if we
+                    # fail we keep going anyway
+                    pass
+
+                def write_history() -> None:
+                    try:
+                        readline.write_history_file(history_file)
+                    except (FileNotFoundError, PermissionError):
+                        # the Python REPL only silences these two errors
+                        pass
+
+                # Refresh the history file on exit
+                atexit.register(write_history)
 
         interactive_hook()
 

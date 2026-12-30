@@ -30,6 +30,9 @@ Unreleased
     of only lower case file extensions. :pr:`6012`
 -   Fix parsing IPv6 with port in ``run`` and the test client. :pr:`6096`
 -   Add ``app.query`` route decorator for the HTTP QUERY method.
+-   Maintain a ``.flask_history`` file in the user's home directory with the
+    commands entered in the Flask shell. The location of the history file can
+    be configured in the ``FLASK_HISTORY`` environment variable. :issue:`6207`
 
 
 Version 3.1.3

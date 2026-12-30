@@ -145,6 +145,12 @@ context will be active, and the app instance will be imported. ::
 
 Use :meth:`~Flask.shell_context_processor` to add other automatic imports.
 
+If the Python interpreter includes the ``readline`` module, then the shell
+provides autocompletion and history features similar to those in the Python
+REPL. By default, the command history is preserved in a :file:`.flask_history`
+file located in the user's home directory. You can configure a custom history
+file in the ``FLASK_HISTORY`` environment variable. To disable the use of a
+history file, set ``FLASK_HISTORY`` to an empty string.
 
 .. _dotenv:
 
